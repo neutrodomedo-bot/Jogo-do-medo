@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03:17</title>
+
+<style>
+body {
+  background: black;
+  color: #9b9b9b;
+  font-family: monospace;
+  text-align: center;
+  padding: 30px;
+}
+h1 {
+  color: darkred;
+}
+#text {
+  margin-top: 40px;
+  font-size: 1.1em;
+  min-height: 80px;
+}
+#timer {
+  font-size: 2em;
+  margin: 20px 0;
+  color: red;
+}
+button {
+  background: #000;
+  color: red;
+  border: 1px solid red;
+  padding: 15px;
+  font-size: 1em;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>03:17</h1>
+<div id="text">Nem todo mundo passa daqui.</div>
+<div id="timer">01:30</div>
+
+<button onclick="desistir()">Sair</button>
+
+<script>
+let time = 90;
+let texts = {
+  75: "Vá para rua as 3 horas da manhã sozinho.",
+  60: "Vá para um lugar mais assombrado.",
+  45: "Brinque de um jogo de terror mais seus amigos a noite.",
+  30: "Enfrente seu maior medo a noite",
+  15: "acenda e apague a luz 3 vezes 3 horas da manhã.",
+  5:  "encontre algo macabro."
+};
+
+let interval = setInterval(() => {
+  time--;
+  document.getElementById("timer").innerText =
+    "00:" + time.toString().padStart(2,'0');
+
+  if (texts[time]) {
+    document.getElementById("text").innerText = texts[time];
+  }
+
+  if (time <= 0) {
+    clearInterval(interval);
+    document.getElementById("text").innerText =
+      "Você terminou. Nem todos conseguem.";
+    document.getElementById("timer").innerText = "--:--";
+  }
+}, 1000);
+
+function desistir() {
+  clearInterval(interval);
+  document.getElementById("text").innerText =
+    "Você saiu. Alguns não conseguem dormir depois.";
+  document.getElementById("timer").innerText = "--:--";
+}
+</script>
+
+</body>
+</html>
